@@ -122,6 +122,9 @@ that means in this style (more space and contrast, not more colour).
 
 The helper scripts need only Python 3, with nothing extra to install.
 
+## Licence
+MIT (see `LICENSE`): use it, change it, ship it, in any project, free or commercial. Keep the licence notice.
+
 ## Fonts and credits
 Neomorphia uses **Manrope** and **JetBrains Mono**, both free under the SIL Open Font License. They are not bundled here;
 the example pages load them from Google Fonts.
