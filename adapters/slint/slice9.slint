@@ -1,0 +1,43 @@
+import { Nine } from "tokens.slint";
+
+// Nine-slice draw of a baked image. Place it at the element's rect grown by `nine.e` on every side
+// (see `Fringe`), or exactly on the element for inset overlays (e = 0).
+// A target smaller than two slices (a 12 px track, an 18 px toggle) gets corners of half its size, cropped from the
+// picture's outer edge rather than squashed, so the falloff next to the edge keeps its width.
+export component Slice9 inherits Rectangle {
+    in property <Nine> nine;
+    property <length> sx: min(nine.s * 1px, root.width / 2);
+    property <length> sy: min(nine.s * 1px, root.height / 2);
+    property <int> cx: floor(sx / 1px);
+    property <int> cy: floor(sy / 1px);
+
+    for i in 9 : Image {
+        property <bool> left: mod(i, 3) == 0;
+        property <bool> mid-x: mod(i, 3) == 1;
+        property <bool> top: i < 3;
+        property <bool> mid-y: i >= 3 && i < 6;
+
+        source: root.nine.img;
+        image-fit: fill;
+        x: left ? 0px : (mid-x ? root.sx : root.width - root.sx);
+        y: top ? 0px : (mid-y ? root.sy : root.height - root.sy);
+        width: mid-x ? max(0px, root.width - 2 * root.sx) : root.sx;
+        height: mid-y ? max(0px, root.height - 2 * root.sy) : root.sy;
+        source-clip-x: left ? 0 : (mid-x ? root.nine.s : root.nine.img.width - root.cx);
+        source-clip-y: top ? 0 : (mid-y ? root.nine.s : root.nine.img.height - root.cy);
+        source-clip-width: mid-x ? root.nine.img.width - 2 * root.nine.s : root.cx;
+        source-clip-height: mid-y ? root.nine.img.height - 2 * root.nine.s : root.cy;
+    }
+}
+
+// An outer shadow. It fills its host exactly and paints the picture's reach beyond it.
+export component Fringe inherits Rectangle {
+    in property <Nine> nine;
+    Slice9 {
+        nine: root.nine;
+        x: -root.nine.e * 1px;
+        y: -root.nine.e * 1px;
+        width: root.width + 2 * root.nine.e * 1px;
+        height: root.height + 2 * root.nine.e * 1px;
+    }
+}

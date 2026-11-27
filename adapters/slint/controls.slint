@@ -1,0 +1,434 @@
+// Neomorphia, Slint adapter: the component recipes from components/*.md as primitives (no std-widgets).
+// Shadows are baked nine-slice pictures (adapters/rust/bake.rs) because Slint's software renderer has no cheap blur.
+// The host fills `Shadows` once at start-up; see adapters/slint/README.md.
+import { T, Shadows, Motion } from "tokens.slint";
+import { Slice9, Fringe } from "slice9.slint";
+
+export { T, Shadows, Motion, Slice9, Fringe }
+
+// An island: the canvas colour, raised by light alone. `receded` drops it to the low height; `inverted` is the one
+// calm way to say "a mode is on" for a whole island (ink fill, light text), never an alarm colour.
+export component Island inherits Rectangle {
+    in property <bool> receded: false;
+    in property <bool> inverted: false;
+    background: root.inverted ? T.ink-solid : T.canvas;
+    animate background { duration: T.t-base; easing: cubic-bezier(0.2, 0, 0, 1); }
+    border-radius: T.r-island;
+    Fringe {
+        nine: Shadows.island;
+        opacity: root.receded ? 0 : 1;
+        animate opacity { duration: T.t-base; easing: cubic-bezier(0.2, 0, 0, 1); }
+    }
+    Fringe {
+        nine: Shadows.recede;
+        opacity: root.receded ? 1 : 0;
+        animate opacity { duration: T.t-base; easing: cubic-bezier(0.2, 0, 0, 1); }
+    }
+    @children
+}
+
+export component Label inherits Text {
+    font-family: T.font-ui;
+    font-weight: T.fw-label;
+    font-size: T.fs-label;
+    letter-spacing: T.ls-label;
+    color: T.ink-2;
+}
+
+export component Value inherits Text {
+    font-family: T.font-mono;
+    font-weight: T.fw-value;
+    font-size: T.fs-value;
+    color: T.ink;
+}
+
+// A well: sunk into the surface. Draw its content as children.
+export component Well inherits Rectangle {
+    in property <bool> fault: false;
+    background: T.well;
+    border-radius: T.r-control;
+    Slice9 {
+        nine: Shadows.well;
+        width: parent.width;
+        height: parent.height;
+    }
+    if root.fault : Rectangle {
+        x: -3px;
+        y: -3px;
+        width: parent.width + 6px;
+        height: parent.height + 6px;
+        border-radius: T.r-control + 3px;
+        border-width: 1.5px;
+        border-color: T.fault;
+    }
+    @children
+}
+
+// The one large number: the value being edited, in a well. `editing` shows the signal caret.
+export component HeroValue inherits Well {
+    in property <string> value;
+    in property <string> unit;
+    in property <bool> editing: false;
+    height: T.hero-well-h;
+    num := Text {
+        x: 16px;
+        text: root.value;
+        font-family: T.font-mono;
+        font-weight: T.fw-hero;
+        font-size: T.fs-hero;
+        letter-spacing: T.ls-hero;
+        color: T.ink;
+        vertical-alignment: center;
+        height: parent.height;
+    }
+    if root.editing : Rectangle {
+        x: num.x + num.preferred-width + 4px;
+        y: (parent.height - 34px) / 2;
+        width: 2px;
+        height: 34px;
+        background: T.signal;
+    }
+    Label {
+        x: num.x + num.preferred-width + 14px;
+        height: parent.height;
+        vertical-alignment: center;
+        text: root.unit;
+    }
+}
+
+// A sunk track with one raised segment under the current choice. `current` < 0 raises none.
+export component SegControl inherits Rectangle {
+    in property <[string]> labels;
+    in property <int> current: -1;
+    in property <length> seg-w: 96px;
+    in property <bool> enabled: true;
+    callback picked(int);
+
+    width: 2 * T.control-in + root.labels.length * root.seg-w;
+    height: T.seg-h + 2 * T.control-in;
+    border-radius: T.r-control;
+    background: T.well;
+    opacity: root.enabled ? 1.0 : T.dim;
+    Slice9 {
+        nine: Shadows.well;
+        width: parent.width;
+        height: parent.height;
+    }
+    if root.current >= 0 : Rectangle {
+        x: T.control-in + root.current * root.seg-w;
+        y: T.control-in;
+        width: root.seg-w;
+        height: T.seg-h;
+        border-radius: T.r-nested;
+        animate x { duration: T.t-base; easing: cubic-bezier(0.2, 0, 0, 1); }
+        Fringe {
+            nine: Shadows.segment;
+        }
+        Rectangle {
+            background: T.cap;
+            border-radius: T.r-nested;
+        }
+    }
+    for l[i] in root.labels : Label {
+        x: T.control-in + i * root.seg-w;
+        y: T.control-in;
+        width: root.seg-w;
+        height: T.seg-h;
+        text: l;
+        color: i == root.current ? T.ink : T.ink-2;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    for l[i] in root.labels : TouchArea {
+        x: T.control-in + i * root.seg-w;
+        y: T.control-in;
+        width: root.seg-w;
+        height: T.seg-h;
+        enabled: root.enabled;
+        clicked => { root.picked(i); }
+    }
+}
+
+// A chip: raised at rest, pressed in while it is the active one. Selection is depth, never colour.
+export component Chip inherits Rectangle {
+    in property <string> text;
+    in property <bool> active: false;
+    callback clicked;
+    width: label.preferred-width + 28px;
+    height: T.chip-h;
+    border-radius: T.r-control;
+    if !root.active : Fringe {
+        nine: Shadows.control;
+    }
+    Rectangle {
+        background: root.active ? T.well : T.cap;
+        border-radius: T.r-control;
+    }
+    if root.active : Slice9 {
+        nine: Shadows.well;
+        width: parent.width;
+        height: parent.height;
+    }
+    label := Label {
+        text: root.text;
+        color: root.active ? T.ink : T.ink-2;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    TouchArea {
+        clicked => { root.clicked(); }
+    }
+}
+
+// A quiet text button. `needs` puts the signal dot of "this needs you" before the label. `tip` shows a tooltip on hover.
+export component TextBtn inherits Rectangle {
+    in property <string> text;
+    in property <string> tip;
+    in property <color> ink: T.ink;
+    in property <bool> needs: false;
+    in property <bool> enabled: true;
+    callback clicked;
+    width: label.preferred-width + 20px + (root.needs ? 14px : 0px);
+    height: T.target;
+    opacity: root.enabled ? 1.0 : T.dim;
+    Rectangle {
+        border-radius: T.r-control;
+        background: ta.has-hover && !ta.pressed && root.enabled ? T.plate : transparent;
+        animate background { duration: T.t-base; easing: cubic-bezier(0.2, 0, 0, 1); }
+        if ta.pressed : Slice9 {
+            nine: Shadows.well;
+            width: parent.width;
+            height: parent.height;
+        }
+    }
+    if root.needs : Rectangle {
+        x: 10px;
+        y: (parent.height - T.dot) / 2;
+        width: T.dot;
+        height: T.dot;
+        border-radius: T.dot / 2;
+        background: T.signal;
+    }
+    label := Label {
+        x: root.needs ? 14px : 0px;
+        width: parent.width - self.x;
+        text: root.text;
+        color: root.ink;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    ta := TouchArea {
+        enabled: root.enabled;
+        clicked => { root.clicked(); }
+    }
+    if root.tip != "" && ta.has-hover : Rectangle {
+        x: root.width - self.width;
+        y: -self.height - 4px;
+        width: tiptext.preferred-width + 20px;
+        height: 28px;
+        border-radius: T.r-control;
+        background: T.tip-bg;
+        tiptext := Text {
+            text: root.tip;
+            font-family: T.font-ui;
+            font-size: T.fs-text;
+            font-weight: T.fw-text;
+            color: T.tip-ink;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+}
+
+// A slider: a sunk channel filled to the value, a raised knob whose centre dot is the signal (the value being changed).
+// `edit(value, final)` fires on press, every drag step and release, so the system follows the pointer in the same frame.
+export component Slider inherits Rectangle {
+    in property <int> value: 0;
+    in property <int> lo: 0;
+    in property <int> hi: 100;
+    in property <int> was: -1;
+    in property <bool> enabled: true;
+    callback edit(int, bool);
+
+    height: T.knob;
+    property <length> inner: root.width - T.knob;
+    property <length> kx: T.knob / 2 + root.inner * (clamp(root.value, root.lo, root.hi) - root.lo) / max(1, root.hi - root.lo);
+    property <length> wx: T.knob / 2 + root.inner * (clamp(root.was, root.lo, root.hi) - root.lo) / max(1, root.hi - root.lo);
+    opacity: root.enabled ? 1.0 : T.dim;
+
+    Rectangle {
+        y: (parent.height - T.track-h) / 2;
+        height: T.track-h;
+        border-radius: T.track-h / 2;
+        background: T.well;
+        Rectangle {
+            x: 2px;
+            y: 2px;
+            width: max(0px, root.kx - 2px);
+            height: parent.height - 4px;
+            border-radius: (T.track-h - 4px) / 2;
+            background: T.fill-sel;
+        }
+        Slice9 {
+            nine: Shadows.well;
+            width: parent.width;
+            height: parent.height;
+        }
+    }
+    // the previous value, only while hovered
+    if ta.has-hover && root.was >= 0 && root.was != root.value : Rectangle {
+        x: root.wx - T.ring / 2;
+        y: (parent.height - T.ring) / 2;
+        width: T.ring;
+        height: T.ring;
+        border-radius: T.ring / 2;
+        border-width: T.ring-w;
+        border-color: T.ghost;
+    }
+    Rectangle {
+        x: root.kx - T.knob / 2;
+        width: T.knob;
+        height: T.knob;
+        border-radius: T.knob / 2;
+        Fringe {
+            nine: Shadows.knob;
+        }
+        Rectangle {
+            background: T.cap;
+            border-radius: T.knob / 2;
+        }
+        Rectangle {
+            x: (parent.width - T.dot) / 2;
+            y: (parent.height - T.dot) / 2;
+            width: T.dot;
+            height: T.dot;
+            border-radius: T.dot / 2;
+            // signal only while this is the value being changed: dragging, or moved since the last save (was shown)
+            background: root.enabled && (ta.pressed || (root.was >= 0 && root.was != root.value)) ? T.signal : T.ink-3;
+        }
+    }
+    pure function at(x: length) -> int {
+        return clamp(Math.round(root.lo + (x - T.knob / 2) / max(1px, root.inner) * (root.hi - root.lo)), root.lo, root.hi);
+    }
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: MouseCursor.ew-resize;
+        pointer-event(e) => {
+            if e.button == PointerEventButton.left && e.kind == PointerEventKind.down {
+                root.edit(root.at(self.mouse-x), false);
+            } else if e.button == PointerEventButton.left && e.kind == PointerEventKind.up {
+                root.edit(root.at(self.mouse-x), true);
+            }
+        }
+        moved => {
+            if self.pressed {
+                root.edit(root.at(self.mouse-x), false);
+            }
+        }
+    }
+}
+
+// A toggle. On is ink, not signal: signal is reserved for change and need.
+export component Toggle inherits Rectangle {
+    in property <bool> on: false;
+    in property <bool> enabled: true;
+    callback toggled(bool);
+    width: T.toggle-w;
+    height: T.toggle-h;
+    border-radius: T.toggle-h / 2;
+    background: root.on ? T.ink-solid : T.well;
+    opacity: root.enabled ? 1.0 : T.dim;
+    animate background { duration: T.t-base; easing: cubic-bezier(0.2, 0, 0, 1); }
+    if !root.on : Slice9 {
+        nine: Shadows.well;
+        width: parent.width;
+        height: parent.height;
+    }
+    Rectangle {
+        x: root.on ? parent.width - self.width - 2px : 2px;
+        y: 2px;
+        width: T.toggle-knob;
+        height: T.toggle-knob;
+        border-radius: T.toggle-knob / 2;
+        animate x { duration: T.t-base; easing: cubic-bezier(0.2, 0, 0, 1); }
+        Fringe {
+            nine: Shadows.knob;
+        }
+        Rectangle {
+            background: T.cap;
+            border-radius: T.toggle-knob / 2;
+        }
+    }
+    TouchArea {
+        enabled: root.enabled;
+        clicked => { root.toggled(!root.on); }
+    }
+}
+
+// "Was": the previous value as a hollow ring and its words. Always the same mark wherever a value can change.
+export component Was inherits Rectangle {
+    in property <string> text;
+    width: T.ring + 8px + label.preferred-width;
+    height: T.ring;
+    Rectangle {
+        x: 0px;
+        width: T.ring;
+        height: T.ring;
+        border-radius: T.ring / 2;
+        border-width: T.ring-w;
+        border-color: T.ghost;
+    }
+    label := Label {
+        x: T.ring + 8px;
+        height: parent.height;
+        vertical-alignment: center;
+        text: root.text;
+    }
+}
+
+// A raised cell on the hero object (a key, a pad, a tile). Legend bottom-left; a value mark when it differs from the
+// common value or is selected. Selected lifts and turns the mark signal; pressed sinks.
+export component Cell inherits Rectangle {
+    in property <string> glyph;
+    in property <bool> selected: false;
+    in property <bool> pressed: false;
+    in property <bool> fixed: false;
+    // 0..1 position of the value mark; < 0 draws none
+    in property <float> mark: -1;
+    callback clicked;
+    border-radius: T.r-control;
+    if !root.fixed && !root.pressed : Fringe {
+        nine: root.selected ? Shadows.cell-lift : Shadows.cell;
+    }
+    Rectangle {
+        background: root.fixed ? T.flat : (root.pressed ? T.canvas : T.cap);
+        border-radius: T.r-control;
+    }
+    if root.pressed : Slice9 {
+        nine: Shadows.cell-in;
+        width: parent.width;
+        height: parent.height;
+    }
+    if root.mark >= 0 && !root.fixed : Rectangle {
+        x: 8px;
+        y: 6px + (parent.height - 22px) * clamp(root.mark, 0, 1);
+        width: parent.width - 16px;
+        height: T.mark-h;
+        border-radius: T.r-mark;
+        background: root.selected ? T.signal : T.mark;
+    }
+    Text {
+        x: 8px;
+        y: parent.height - self.preferred-height - 6px;
+        text: root.glyph;
+        font-family: T.font-ui;
+        font-weight: T.fw-label;
+        font-size: T.fs-label;
+        letter-spacing: 0.6px;
+        color: root.fixed ? T.ink-2 : T.glyph;
+    }
+    TouchArea {
+        enabled: !root.fixed;
+        clicked => { root.clicked(); }
+    }
+}

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neomorphia · parts sheet</title>
+<!-- Every component in its states, the four heights, the palette and the type. Hover and pressed are shown with
+     static classes so the sheet can be captured. Sample data only. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;500&family=Manrope:wght@500;600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="../adapters/css/tokens.css">
+<link rel="stylesheet" href="../adapters/css/neomorphia.css">
+<style>
+  body { margin: 0; width: 1600px; padding: 48px 64px 64px; box-sizing: border-box; }
+  section { margin-bottom: 56px; }
+  h2 { margin: 0 0 24px; }
+  .row { display: flex; gap: 32px; align-items: flex-end; flex-wrap: wrap; }
+  .item { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .cap { color: var(--nm-ink-2); }
+  .h { width: 150px; height: 96px; border-radius: var(--nm-r-island); background: var(--nm-canvas); }
+  .h.inset { background: var(--nm-well); box-shadow: var(--nm-inset); }
+  .h.flat { background: var(--nm-flat); }
+  .h.low { background: var(--nm-cap); box-shadow: var(--nm-low); border-radius: var(--nm-r-control); }
+  .h.lift { background: var(--nm-cap); box-shadow: var(--nm-lift); border-radius: var(--nm-r-control); }
+  .h.raised { box-shadow: var(--nm-raised); }
+  .sw { width: 112px; }
+  .sw i { display: block; height: 56px; border-radius: var(--nm-r-control); box-shadow: var(--nm-low); margin-bottom: 10px; }
+  .is-hover { background: var(--nm-plate) !important; }
+  .is-down { background: var(--nm-well) !important; box-shadow: var(--nm-inset) !important; }
+  .cell { width: 72px; height: 60px; }
+  svg.icon { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .scr { width: 420px; height: 120px; position: relative; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .bar { width: max-content; }
+</style>
+</head>
+<body class="nm-canvas">
+
+<section>
+  <h2 class="nm-label" style="color:var(--nm-ink)">THE FOUR HEIGHTS · ONE LIGHT, TOP LEFT</h2>
+  <div class="row">
+    <div class="item"><div class="h inset"></div><span class="nm-label">INSET · A VALUE LIVES HERE</span></div>
+    <div class="item"><div class="h flat"></div><span class="nm-label">FLAT · CANNOT CHANGE</span></div>
+    <div class="item"><div class="h low"></div><span class="nm-label">LOW · RESTING</span></div>
+    <div class="item"><div class="h lift"></div><span class="nm-label">LIFT · SELECTED</span></div>
+    <div class="item"><div class="h raised"></div><span class="nm-label">RAISED · ISLAND</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="nm-label" style="color:var(--nm-ink)">COLOUR · NEUTRAL, ONE SIGNAL</h2>
+  <div class="row" style="gap:20px">
+    <div class="sw"><i style="background:var(--nm-canvas)"></i><div class="nm-label">CANVAS</div></div>
+    <div class="sw"><i style="background:var(--nm-cap)"></i><div class="nm-label">CAP</div></div>
+    <div class="sw"><i style="background:var(--nm-ink)"></i><div class="nm-label">INK</div></div>
+    <div class="sw"><i style="background:var(--nm-ink-2)"></i><div class="nm-label">INK-2</div></div>
+    <div class="sw"><i style="background:var(--nm-ink-3)"></i><div class="nm-label">INK-3</div></div>
+    <div class="sw"><i style="background:var(--nm-ghost)"></i><div class="nm-label">GHOST</div></div>
+    <div class="sw"><i style="background:var(--nm-ink-solid)"></i><div class="nm-label">INK-SOLID</div></div>
+    <div class="sw"><i style="background:var(--nm-screen)"></i><div class="nm-label">SCREEN</div></div>
+    <div class="sw"><i style="background:var(--nm-signal)"></i><div class="nm-label">SIGNAL</div></div>
+    <div class="sw"><i style="background:var(--nm-fault)"></i><div class="nm-label">FAULT</div></div>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2 class="nm-label" style="color:var(--nm-ink)">TYPE · THREE STYLES AND SENTENCES</h2>
+    <div class="item" style="gap:18px">
+      <div style="display:flex;align-items:baseline;gap:16px"><span class="nm-hero">0.6</span><span class="nm-label">HERO · MONO 300 44</span></div>
+      <div style="display:flex;align-items:baseline;gap:16px"><span class="nm-value">2.0 → 0.6</span><span class="nm-label">VALUE · MONO 500 12</span></div>
+      <div style="display:flex;align-items:baseline;gap:16px"><span class="nm-label" style="color:var(--nm-ink)">THRESHOLD</span><span class="nm-label">LABEL · MANROPE 600 10 UPPER</span></div>
+      <div style="display:flex;align-items:baseline;gap:16px"><span class="nm-text">2.3 isn't a step here.</span><span class="nm-label">TEXT · MANROPE 500 11</span></div>
+    </div>
+  </div>
+  <div>
+    <h2 class="nm-label" style="color:var(--nm-ink)">THE HERO NUMBER · NOW AND WAS</h2>
+    <div class="row">
+      <div class="item"><div class="nm-well nm-hero-well" style="width:220px"><span class="nm-hero">0.6</span><span class="nm-caret"></span><span class="nm-label">MM</span></div><span class="nm-was nm-label">WAS 2.0</span></div>
+      <div class="item"><div class="nm-well nm-hero-well is-fault" style="width:220px"><span class="nm-hero">2.3</span><span class="nm-label">MM</span></div>
+        <div style="display:flex;gap:8px;align-items:center"><span class="nm-fault-line nm-text">2.3 isn't a step here</span><button class="nm-chip">2.2</button><button class="nm-chip">2.4</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2 class="nm-label" style="color:var(--nm-ink)">CHOOSING · DEPTH, NEVER COLOUR</h2>
+    <div class="item" style="gap:24px">
+      <div class="nm-seg"><button>OVERVIEW</button><button aria-pressed="true">EDIT</button><button>HISTORY</button></div>
+      <div class="row" style="gap:12px"><button class="nm-chip">SOFT</button><button class="nm-chip" aria-pressed="true">FIRM</button><button class="nm-chip">SHARP</button></div>
+      <div class="row" style="gap:24px;align-items:center">
+        <button class="nm-toggle" role="switch" aria-checked="false"></button><span class="nm-label">OFF</span>
+        <button class="nm-toggle" role="switch" aria-checked="true"></button><span class="nm-label">ON · INK, NOT SIGNAL</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <h2 class="nm-label" style="color:var(--nm-ink)">ACTING · QUIET BUTTONS</h2>
+    <div class="row" style="gap:20px;align-items:center">
+      <div class="item"><button class="nm-btn">UNDO</button><span class="nm-label">REST</span></div>
+      <div class="item"><button class="nm-btn is-hover">UNDO</button><span class="nm-label">HOVER</span></div>
+      <div class="item"><button class="nm-btn is-down">UNDO</button><span class="nm-label">PRESSED</span></div>
+      <div class="item"><button class="nm-btn nm-needs">SAVE</button><span class="nm-label">NEEDS YOU</span></div>
+      <div class="item"><button class="nm-btn" disabled>EXPORT</button><span class="nm-label">DISABLED</span></div>
+      <div class="item"><button class="nm-icon-btn is-hover"><svg class="icon" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><span class="nm-label">ICON</span></div>
+    </div>
+    <div style="margin-top:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start"><div class="nm-tip">Undo <kbd>Ctrl+Z</kbd></div>
+    <div class="nm-tip">Export is off · nothing to export yet</div></div>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2 class="nm-label" style="color:var(--nm-ink)">CELLS · OBJECTS ON THE HERO</h2>
+    <div class="row" style="gap:24px">
+      <div class="item"><div class="nm-cell cell"><span class="nm-glyph">A1</span></div><span class="nm-label">REST</span></div>
+      <div class="item"><div class="nm-cell cell"><span class="nm-mark" style="top:20px"></span><span class="nm-glyph">B1</span></div><span class="nm-label">DIFFERS</span></div>
+      <div class="item"><div class="nm-cell cell is-selected"><span class="nm-mark" style="top:12px"></span><span class="nm-glyph">C1</span></div><span class="nm-label">SELECTED</span></div>
+      <div class="item"><div class="nm-cell cell is-pressed"><span class="nm-glyph">D1</span></div><span class="nm-label">PRESSED</span></div>
+      <div class="item"><div class="nm-cell cell is-flat"><span class="nm-glyph">E1</span></div><span class="nm-label">FIXED</span></div>
+    </div>
+  </div>
+  <div>
+    <h2 class="nm-label" style="color:var(--nm-ink)">VALUES AS POSITIONS</h2>
+    <div class="item" style="gap:28px;width:420px">
+      <input type="range" class="nm-slider" min="0" max="100" value="62" style="--nm-pos: 62%">
+      <div style="position:relative;height:120px;width:420px">
+        <div class="nm-channel" style="position:absolute;left:0;top:0;width:40px;height:120px"><div class="nm-fill" style="height:30px"></div></div>
+        <div class="nm-channel is-selected" style="position:absolute;left:80px;top:0;width:40px;height:120px"><div class="nm-fill" style="height:70px"></div></div>
+        <div class="nm-channel is-selected" style="position:absolute;left:160px;top:0;width:40px;height:120px"><div class="nm-fill" style="height:70px"></div></div>
+        <div class="nm-now" style="left:70px;top:74px;width:180px"></div>
+        <div class="nm-knob" style="position:absolute;left:250px;top:63px"></div>
+        <div style="position:absolute;left:254px;top:26px;width:16px;height:16px;box-sizing:border-box;border:1.5px solid var(--nm-ghost);border-radius:50%"></div>
+        <span class="nm-label" style="position:absolute;left:282px;top:30px">WAS 1.2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2 class="nm-label" style="color:var(--nm-ink)">THE STATUS LINE · WHERE THE APP TALKS</h2>
+    <div class="item" style="gap:28px">
+      <div class="nm-island is-bar bar"><span class="nm-dot"></span></div>
+      <div class="nm-island is-bar bar"><span class="nm-dot"></span><span class="nm-value">B2 C2 D2  2.0 → 0.6</span><button class="nm-icon-btn"><svg class="icon" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="nm-btn nm-needs">SAVE</button></div>
+      <div class="nm-island is-bar bar"><span class="nm-fault-line nm-text">The service refused: slot 3 is read-only</span></div>
+      <div class="nm-island is-bar bar"><span class="nm-text">The service isn't running</span><button class="nm-btn">START IT</button></div>
+      <div class="nm-island is-bar bar is-inverted"><span class="nm-label" style="color:var(--nm-tip-ink)">FOCUS MODE ON</span><button class="nm-toggle" role="switch" aria-checked="true" style="box-shadow:none;background:var(--nm-ink-2)"></button></div>
+    </div>
+  </div>
+  <div>
+    <h2 class="nm-label" style="color:var(--nm-ink)">THE INSTRUMENT SCREEN · ONLY WHILE LIVE</h2>
+    <div class="nm-screen scr">
+      <svg width="420" height="120" style="position:absolute;inset:0">
+        <g stroke="rgba(238,240,238,.18)" stroke-width="1">
+          <line x1="20" y1="100" x2="20" y2="104"/><line x1="58" y1="100" x2="58" y2="104"/><line x1="96" y1="100" x2="96" y2="104"/><line x1="134" y1="100" x2="134" y2="104"/><line x1="172" y1="100" x2="172" y2="104"/><line x1="210" y1="100" x2="210" y2="104"/><line x1="248" y1="100" x2="248" y2="104"/><line x1="286" y1="100" x2="286" y2="104"/><line x1="324" y1="100" x2="324" y2="104"/><line x1="362" y1="100" x2="362" y2="104"/><line x1="400" y1="100" x2="400" y2="104"/>
+        </g>
+        <line x1="20" y1="52" x2="400" y2="52" stroke="#e0530f" stroke-width="1.2"/>
+        <polyline fill="none" stroke="#eef0ee" stroke-width="1.6" stroke-linejoin="round" points="20,92 60,92 74,40 92,30 110,34 126,88 160,92 196,92 206,62 222,26 240,24 256,80 276,92 316,92 330,44 344,36 362,86 400,92"/>
+        <circle cx="74" cy="52" r="3" fill="#e0530f"/><circle cx="210" cy="52" r="3" fill="#e0530f"/><circle cx="332" cy="52" r="3" fill="#e0530f"/>
+        <circle cx="400" cy="92" r="4" fill="#eef0ee"/>
+        <text x="20" y="20" fill="rgba(238,240,238,.55)" font-family="JetBrains Mono" font-size="10" letter-spacing="1">B2 · LAST 2 S</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

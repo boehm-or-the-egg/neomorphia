@@ -1,0 +1,343 @@
+/* Neomorphia, CSS adapter. Component recipes from components/*.md, written against tokens.css.
+   Import tokens.css first. Class prefix `nm-`. States use ARIA attributes or `is-*` classes, never extra colours.
+   No gradients, no blur, no glass, no texture: depth is the four heights, nothing else. */
+
+/* ---------- surface and type ---------- */
+.nm-canvas {
+  background: var(--nm-canvas);
+  color: var(--nm-ink);
+  font-family: var(--nm-font-ui);
+  font-size: var(--nm-fs-text);
+  font-weight: var(--nm-fw-text);
+  -webkit-font-smoothing: antialiased;
+}
+.nm-label {
+  font: var(--nm-fw-label) var(--nm-fs-label) / 1 var(--nm-font-ui);
+  letter-spacing: var(--nm-ls-label);
+  color: var(--nm-ink-2);
+}
+.nm-value {
+  font: var(--nm-fw-value) var(--nm-fs-value) / 1 var(--nm-font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--nm-ink);
+}
+.nm-hero {
+  font: var(--nm-fw-hero) var(--nm-fs-hero) / 1 var(--nm-font-mono);
+  letter-spacing: var(--nm-ls-hero);
+  font-variant-numeric: tabular-nums;
+  color: var(--nm-ink);
+}
+.nm-text {
+  font: var(--nm-fw-text) var(--nm-fs-text) / 1.4 var(--nm-font-ui);
+  color: var(--nm-ink);
+}
+.nm-quiet { color: var(--nm-ink-2); }
+
+/* ---------- islands ---------- */
+.nm-island {
+  background: var(--nm-canvas);
+  border-radius: var(--nm-r-island);
+  box-shadow: var(--nm-raised);
+  padding: var(--nm-pad);
+  transition: box-shadow var(--nm-t-base) var(--nm-ease), background-color var(--nm-t-base) var(--nm-ease);
+}
+.nm-island.is-bar {
+  height: var(--nm-bar-h);
+  padding: var(--nm-bar-pad);
+  display: flex;
+  align-items: center;
+  gap: var(--nm-gap);
+  box-sizing: border-box;
+}
+.nm-island.is-receded { box-shadow: var(--nm-low); }
+.nm-island.is-inverted { background: var(--nm-ink-solid); color: var(--nm-tip-ink); }
+.nm-popover {
+  background: var(--nm-canvas);
+  border-radius: var(--nm-r-island);
+  box-shadow: var(--nm-raised);
+  padding: var(--nm-pad);
+  animation: nm-rise var(--nm-t-base) var(--nm-ease);
+}
+@keyframes nm-rise { from { opacity: 0; transform: translateY(4px); } }
+
+/* ---------- wells ---------- */
+.nm-well {
+  background: var(--nm-well);
+  border-radius: var(--nm-r-control);
+  box-shadow: var(--nm-inset);
+}
+.nm-well.is-fault { outline: 1.5px dashed var(--nm-fault); outline-offset: 3px; }
+.nm-hero-well {
+  height: var(--nm-hero-well-h);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+}
+.nm-caret {
+  display: inline-block;
+  width: 2px;
+  height: 34px;
+  background: var(--nm-signal);
+}
+
+/* ---------- segmented control ---------- */
+.nm-seg {
+  display: inline-flex;
+  padding: var(--nm-control-in);
+  height: 34px;
+  box-sizing: border-box;
+  background: var(--nm-well);
+  border-radius: var(--nm-r-control);
+  box-shadow: var(--nm-inset);
+}
+.nm-seg > button {
+  all: unset;
+  height: var(--nm-seg-h);
+  padding: 0 14px;
+  min-width: 64px;
+  text-align: center;
+  border-radius: var(--nm-r-nested);
+  font: var(--nm-fw-label) var(--nm-fs-label) / var(--nm-seg-h) var(--nm-font-ui);
+  letter-spacing: var(--nm-ls-label);
+  color: var(--nm-ink-2);
+  cursor: pointer;
+  transition: box-shadow var(--nm-t-base) var(--nm-ease), background-color var(--nm-t-base) var(--nm-ease);
+}
+.nm-seg > button[aria-pressed="true"] {
+  background: var(--nm-cap);
+  box-shadow: var(--nm-low);
+  color: var(--nm-ink);
+}
+.nm-seg > button:disabled { opacity: var(--nm-dim); cursor: default; }
+
+/* ---------- chips ---------- */
+.nm-chip {
+  all: unset;
+  height: var(--nm-chip-h);
+  padding: 0 14px;
+  border-radius: var(--nm-r-control);
+  background: var(--nm-cap);
+  box-shadow: var(--nm-low);
+  font: var(--nm-fw-label) var(--nm-fs-label) / var(--nm-chip-h) var(--nm-font-ui);
+  letter-spacing: var(--nm-ls-label);
+  color: var(--nm-ink-2);
+  cursor: pointer;
+  transition: box-shadow var(--nm-t-quick) var(--nm-ease), background-color var(--nm-t-quick) var(--nm-ease);
+}
+.nm-chip[aria-pressed="true"] {
+  background: var(--nm-well);
+  box-shadow: var(--nm-inset);
+  color: var(--nm-ink);
+}
+
+/* ---------- quiet buttons ---------- */
+.nm-btn, .nm-icon-btn {
+  all: unset;
+  box-sizing: border-box;
+  height: var(--nm-target);
+  border-radius: var(--nm-r-control);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color var(--nm-t-base) var(--nm-ease);
+}
+.nm-btn {
+  padding: 0 10px;
+  font: var(--nm-fw-label) var(--nm-fs-label) / 1 var(--nm-font-ui);
+  letter-spacing: var(--nm-ls-label);
+  color: var(--nm-ink);
+}
+.nm-icon-btn { width: var(--nm-target); justify-content: center; color: var(--nm-ink); }
+.nm-btn:hover, .nm-icon-btn:hover { background: var(--nm-plate); }
+.nm-btn:active, .nm-icon-btn:active { background: var(--nm-well); box-shadow: var(--nm-inset); transition: none; }
+.nm-btn:disabled, .nm-icon-btn:disabled { opacity: var(--nm-dim); cursor: default; background: none; }
+.nm-btn:focus-visible, .nm-icon-btn:focus-visible, .nm-chip:focus-visible, .nm-seg > button:focus-visible, .nm-toggle:focus-visible {
+  outline: 1.5px solid var(--nm-ink-2);
+  outline-offset: 2px;
+}
+
+/* the "needs you" dot: put it inside the one control that resolves the need */
+.nm-dot, .nm-needs::before {
+  content: "";
+  display: inline-block;
+  width: var(--nm-dot);
+  height: var(--nm-dot);
+  border-radius: 50%;
+  background: var(--nm-ink);
+  flex: none;
+}
+.nm-needs::before { background: var(--nm-signal); }
+
+/* ---------- toggle (role="switch") ---------- */
+.nm-toggle {
+  all: unset;
+  position: relative;
+  width: var(--nm-toggle-w);
+  height: var(--nm-toggle-h);
+  border-radius: 9px;
+  background: var(--nm-well);
+  box-shadow: var(--nm-inset);
+  cursor: pointer;
+  transition: background-color var(--nm-t-base) var(--nm-ease);
+}
+.nm-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: var(--nm-toggle-knob);
+  height: var(--nm-toggle-knob);
+  border-radius: 50%;
+  background: var(--nm-cap);
+  box-shadow: var(--nm-low);
+  transition: transform var(--nm-t-base) var(--nm-ease);
+}
+.nm-toggle[aria-checked="true"] { background: var(--nm-ink-solid); box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.35); } /* nlint-ok: shadow (toggle on) */
+.nm-toggle[aria-checked="true"]::after { transform: translateX(14px); }
+
+/* ---------- slider: <input type="range" class="nm-slider" style="--nm-pos: 40%"> ---------- */
+.nm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: var(--nm-knob);
+  background: transparent;
+  cursor: ew-resize;
+  --nm-pos: 50%;
+  --nm-dot-c: var(--nm-ink-3);
+}
+/* the centre dot is signal only while this is the value being changed: dragging, focused, or moved and unsaved (.is-changed) */
+.nm-slider:active, .nm-slider:focus-visible, .nm-slider.is-changed { --nm-dot-c: var(--nm-signal); }
+.nm-slider::-webkit-slider-runnable-track {
+  height: var(--nm-track-h);
+  border-radius: 6px;
+  background: linear-gradient(var(--nm-fill-sel), var(--nm-fill-sel)) 2px 2px / calc(var(--nm-pos) - 2px) 8px no-repeat, var(--nm-well); /* nlint-ok: gradient (native range track fill) */
+  box-shadow: var(--nm-inset);
+}
+.nm-slider::-moz-range-track { height: var(--nm-track-h); border-radius: 6px; background: var(--nm-well); box-shadow: var(--nm-inset); }
+.nm-slider::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--nm-fill-sel); }
+.nm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--nm-knob);
+  height: var(--nm-knob);
+  margin-top: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--nm-dot-c) 0 3px, var(--nm-cap) 3.5px); /* nlint-ok: gradient (knob centre dot) */
+  box-shadow: var(--nm-low);
+}
+.nm-slider::-moz-range-thumb {
+  width: var(--nm-knob);
+  height: var(--nm-knob);
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--nm-dot-c) 0 3px, var(--nm-cap) 3.5px); /* nlint-ok: gradient (knob centre dot) */
+  box-shadow: var(--nm-low);
+}
+.nm-slider:disabled { opacity: var(--nm-dim); cursor: default; }
+/* The two gradients above are not decoration: they are the only way CSS can draw a filled track and a centre dot on a native
+   range input. Nothing else in Neomorphia uses a gradient. */
+
+/* ---------- was (the previous value) ---------- */
+.nm-was { display: inline-flex; align-items: center; gap: 8px; }
+.nm-was::before {
+  content: "";
+  width: var(--nm-ring);
+  height: var(--nm-ring);
+  box-sizing: border-box;
+  border: var(--nm-ring-w) solid var(--nm-ghost);
+  border-radius: 50%;
+}
+
+/* ---------- cells: raised objects on the hero (keys, pads, tiles) ---------- */
+.nm-cell {
+  position: relative;
+  background: var(--nm-cap);
+  border-radius: var(--nm-r-control);
+  box-shadow: var(--nm-low);
+  transition: box-shadow var(--nm-t-base) var(--nm-ease);
+}
+.nm-cell > .nm-glyph {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  font: var(--nm-fw-label) var(--nm-fs-label) / 1 var(--nm-font-ui);
+  letter-spacing: 0.6px;
+  color: var(--nm-glyph);
+}
+.nm-cell.is-selected { box-shadow: var(--nm-lift); }
+.nm-cell.is-pressed { background: var(--nm-canvas); box-shadow: var(--nm-inset); transition: none; }
+.nm-cell.is-flat { background: var(--nm-flat); box-shadow: none; }
+.nm-cell.is-flat > .nm-glyph { color: var(--nm-ink-2); }
+.nm-mark {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: var(--nm-mark-h);
+  border-radius: var(--nm-r-mark);
+  background: var(--nm-mark);
+  /* top = 6px + (cell height - 22px) * value / max */
+}
+.nm-cell.is-selected > .nm-mark { background: var(--nm-signal); }
+
+/* ---------- channels and axis: values as positions ---------- */
+.nm-channel {
+  position: relative;
+  background: var(--nm-well);
+  border-radius: var(--nm-r-control);
+  box-shadow: var(--nm-inset);
+}
+.nm-channel > .nm-fill {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 4px;
+  border-radius: var(--nm-r-nested);
+  background: var(--nm-fill);
+  /* height = depth of the value */
+}
+.nm-channel.is-selected > .nm-fill { background: var(--nm-fill-sel); }
+.nm-now { position: absolute; height: var(--nm-ring-w); background: var(--nm-signal); }
+.nm-knob {
+  width: var(--nm-knob);
+  height: var(--nm-knob);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--nm-signal) 0 3px, var(--nm-cap) 3.5px); /* nlint-ok: gradient (knob centre dot) */
+  box-shadow: var(--nm-low);
+}
+
+/* ---------- instrument screen: the only dark surface ---------- */
+.nm-screen {
+  background: var(--nm-screen);
+  color: var(--nm-screen-ink);
+  border-radius: var(--nm-r-control);
+  box-shadow: var(--nm-low), inset 2px 2px 5px rgba(0, 0, 0, 0.6); /* nlint-ok: shadow (dark object, grammar/03 rule 7) */
+  font: 500 10px / 1 var(--nm-font-mono);
+  letter-spacing: 1px;
+}
+
+/* ---------- tooltip ---------- */
+.nm-tip {
+  background: var(--nm-tip-bg);
+  color: var(--nm-tip-ink);
+  border-radius: var(--nm-r-control);
+  padding: 0 10px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--nm-fw-text) var(--nm-fs-text) / 1 var(--nm-font-ui);
+}
+.nm-tip kbd { font: var(--nm-fw-value) var(--nm-fs-text) / 1 var(--nm-font-mono); color: var(--nm-ink-3); }
+
+/* ---------- fault ---------- */
+.nm-fault-line { color: var(--nm-ink); display: inline-flex; align-items: center; gap: 8px; }
+.nm-fault-line::before {
+  content: "";
+  width: var(--nm-dot);
+  height: var(--nm-dot);
+  border-radius: 50%;
+  background: var(--nm-fault);
+}

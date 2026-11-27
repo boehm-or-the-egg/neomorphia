@@ -1,0 +1,104 @@
+// GENERATED from tokens/tokens.json by tools/build_tokens.py. Do not edit by hand.
+
+// Whether decorative motion runs. Set it from the OS reduced-motion setting at start and on every change.
+export global Motion {
+    in property <bool> on: true;
+}
+
+export global T {
+    out property <color> canvas: #eaebeb;
+    out property <color> cap: #f3f4f4;
+    out property <color> flat: rgba(30, 35, 40, 0.035);
+    out property <color> ink: #1f2328;
+    out property <color> ink-2: #5b6168;
+    out property <color> ink-3: #9ba1a7;
+    out property <color> glyph: #3b4047;
+    out property <color> signal: #e0530f;
+    out property <color> on-signal: #ffffff;
+    out property <color> mark: rgba(40, 45, 52, 0.36);
+    out property <color> fill: rgba(60, 66, 74, 0.13);
+    out property <color> fill-sel: rgba(60, 66, 74, 0.22);
+    out property <color> fill-live: rgba(31, 35, 40, 0.30);
+    out property <color> well: rgba(110, 116, 124, 0.06);
+    out property <color> plate: rgba(110, 116, 124, 0.08);
+    out property <color> ghost: #8b9197;
+    out property <color> fault: #c4382a;
+    out property <color> ink-solid: #2a2f35;
+    out property <color> tip-bg: #2a2f35;
+    out property <color> tip-ink: #eef0ee;
+    out property <color> screen: #0d0e10;
+    out property <color> screen-ink: #eef0ee;
+    out property <color> screen-ink-2: rgba(238, 240, 238, 0.55);
+    out property <color> screen-dim: rgba(238, 240, 238, 0.18);
+    out property <color> close-hot: #c42b1c;
+    out property <color> close-down: #a82418;
+    out property <length> r-island: 16px;
+    out property <length> r-control: 8px;
+    out property <length> r-nested: 5px;
+    out property <length> r-bezel: 4px;
+    out property <length> r-mark: 1px;
+    out property <length> r-round: 999px;
+    out property <length> pad: 24px;
+    out property <length> bar-pad: 6px;
+    out property <length> bar-h: 46px;
+    out property <length> gap: 16px;
+    out property <length> row: 40px;
+    out property <length> target: 32px;
+    out property <length> control-in: 3px;
+    out property <length> dot: 6px;
+    out property <length> knob: 24px;
+    out property <length> ring: 16px;
+    out property <length> ring-w: 1.5px;
+    out property <length> mark-h: 2px;
+    out property <length> stroke-icon: 1.6px;
+    out property <length> stroke-line: 1.4px;
+    out property <length> stroke-hair: 1px;
+    out property <length> track-h: 12px;
+    out property <length> seg-h: 28px;
+    out property <length> chip-h: 32px;
+    out property <length> toggle-w: 32px;
+    out property <length> toggle-h: 18px;
+    out property <length> toggle-knob: 14px;
+    out property <length> hero-well-h: 72px;
+    out property <length> titlebar-h: 32px;
+    out property <float> dim: 0.55;
+    out property <string> font-ui: "Manrope";
+    out property <string> font-mono: "JetBrains Mono";
+    out property <length> fs-label: 10px;
+    out property <int> fw-label: 600;
+    out property <length> ls-label: 1.2px;
+    out property <length> fs-value: 12px;
+    out property <int> fw-value: 500;
+    out property <length> ls-value: 0px;
+    out property <length> fs-hero: 44px;
+    out property <int> fw-hero: 300;
+    out property <length> ls-hero: -0.88px;
+    out property <length> fs-text: 11px;
+    out property <int> fw-text: 500;
+    out property <length> ls-text: 0px;
+    out property <duration> t-now: 0ms;
+    out property <duration> t-quick: Motion.on ? 90ms : 0ms;
+    out property <duration> t-base: Motion.on ? 120ms : 0ms;
+    out property <duration> t-max: Motion.on ? 150ms : 0ms;
+    out property <duration> t-fade: Motion.on ? 220ms : 0ms;
+}
+
+// A baked nine-slice shadow picture (adapters/rust/bake.rs): `s` = slice size, `e` = reach beyond the element (0 for inset).
+export struct Nine {
+    img: image,
+    s: int,
+    e: int,
+}
+
+// Filled by the host at start-up from the baker, one picture per height and radius in use.
+export global Shadows {
+    in-out property <Nine> island;
+    in-out property <Nine> recede;
+    in-out property <Nine> cell;
+    in-out property <Nine> cell-lift;
+    in-out property <Nine> cell-in;
+    in-out property <Nine> control;
+    in-out property <Nine> segment;
+    in-out property <Nine> well;
+    in-out property <Nine> knob;
+}

@@ -1,0 +1,119 @@
+import "../fonts/Manrope-Variable.ttf";
+import "../fonts/JetBrainsMono-Variable.ttf";
+import { T, Shadows, Island, Label, Value, Well, HeroValue, SegControl, Chip, TextBtn, Slider, Toggle, Was, Cell } from "../../../adapters/slint/controls.slint";
+
+export { Shadows }
+
+struct CellData {
+    glyph: string,
+    selected: bool,
+    pressed: bool,
+    fixed: bool,
+    mark: float,
+}
+
+export component Demo inherits Window {
+    width: 1200px;
+    height: 760px;
+    background: T.canvas;
+    default-font-family: T.font-ui;
+
+    property <[CellData]> cells: [
+        { glyph: "A", mark: -1 }, { glyph: "B", mark: 0.4 }, { glyph: "C", mark: -1 }, { glyph: "D", mark: -1 }, { glyph: "E", mark: -1 }, { glyph: "F", fixed: true, mark: -1 },
+        { glyph: "G", mark: -1 }, { glyph: "H", selected: true, mark: 0.6 }, { glyph: "I", selected: true, mark: 0.6 }, { glyph: "J", mark: 0.4 }, { glyph: "K", mark: -1 }, { glyph: "L", mark: -1 },
+        { glyph: "M", mark: -1 }, { glyph: "N", mark: -1 }, { glyph: "O", pressed: true, mark: -1 }, { glyph: "P", mark: -1 }, { glyph: "Q", mark: 0.4 }, { glyph: "R", mark: -1 },
+    ];
+
+    // top bar
+    Island {
+        x: 24px;
+        y: 24px;
+        width: parent.width - 48px;
+        height: T.bar-h;
+        SegControl {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            labels: ["OVERVIEW", "EDIT", "HISTORY"];
+            current: 1;
+        }
+    }
+
+    // the large island with the grid of cells
+    big := Island {
+        x: 24px;
+        y: 24px + T.bar-h + 24px;
+        width: 760px;
+        height: parent.height - 2 * (T.bar-h + 48px);
+        for c[i] in root.cells : Cell {
+            x: (parent.width - (6 * 64px + 5 * 8px)) / 2 + mod(i, 6) * (64px + 8px);
+            y: (parent.height - (3 * 56px + 2 * 8px)) / 2 + floor(i / 6) * (56px + 8px);
+            width: 64px;
+            height: 56px;
+            glyph: c.glyph;
+            selected: c.selected;
+            pressed: c.pressed;
+            fixed: c.fixed;
+            mark: c.mark;
+        }
+    }
+
+    // the right island
+    Island {
+        x: big.x + big.width + 24px;
+        y: big.y;
+        width: parent.width - self.x - 24px;
+        height: big.height;
+        VerticalLayout {
+            padding: T.pad;
+            spacing: 16px;
+            alignment: start;
+            Label { text: "LEVEL"; }
+            HeroValue {
+                value: "0.6";
+                unit: "MM";
+                editing: true;
+            }
+            Was { text: "WAS 2.0"; }
+            Slider {
+                value: 30;
+                was: 60;
+            }
+            HorizontalLayout {
+                spacing: 16px;
+                alignment: start;
+                Toggle { on: true; }
+                Toggle { on: false; }
+            }
+            HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                Chip { text: "SOFT"; }
+                Chip { text: "FIRM"; active: true; }
+                Chip { text: "SHARP"; }
+            }
+        }
+    }
+
+    // bottom bar
+    Island {
+        x: 24px;
+        y: parent.height - 24px - T.bar-h;
+        width: parent.width - 48px;
+        height: T.bar-h;
+        HorizontalLayout {
+            padding-left: 16px;
+            padding-right: T.bar-pad;
+            padding-top: (T.bar-h - T.target) / 2;
+            padding-bottom: (T.bar-h - T.target) / 2;
+            Value {
+                text: "ZONE A B 2.0 → 0.6";
+                vertical-alignment: center;
+            }
+            Rectangle { }
+            TextBtn {
+                text: "SAVE";
+                needs: true;
+            }
+        }
+    }
+}

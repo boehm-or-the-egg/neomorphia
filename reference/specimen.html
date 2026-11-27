@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neomorphia · specimen screen</title>
+<!-- A whole screen built only from the grammar: pattern P1 (overview → edit). Open with #rest or #edit, or click cells.
+     Sample data only. Fonts: Manrope and JetBrains Mono (SIL OFL), from Google Fonts with system fallbacks. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;500&family=Manrope:wght@500;600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="../adapters/css/tokens.css">
+<link rel="stylesheet" href="../adapters/css/neomorphia.css">
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { width: 1600px; height: 1000px; position: relative; overflow: hidden; }
+  .abs { position: absolute; }
+  .title { left: 0; top: 0; width: 1600px; height: var(--nm-titlebar-h); display: flex; align-items: center; justify-content: space-between; }
+  .title .nm-label { margin-left: 16px; color: var(--nm-ink); }
+  .winbtns { display: flex; }
+  .winbtns span { width: 44px; height: 32px; display: grid; place-items: center; }
+  .winbtns svg { width: 20px; height: 20px; stroke: var(--nm-ink-2); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+  .views { top: 48px; left: 50%; transform: translateX(-50%); }
+  svg.icon { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .hero { left: 257px; top: 112px; width: 1086px; height: 330px; padding: 0; }
+  .grid { position: absolute; left: 45px; top: 27px; display: grid; grid-template-columns: repeat(12, 72px); grid-auto-rows: 60px; gap: 12px; }
+  .grid .nm-cell { cursor: pointer; }
+  .content { left: 257px; top: 458px; width: 1086px; height: 410px; box-sizing: border-box; }
+  .content h2 { margin: 0; position: absolute; left: 24px; top: 24px; }
+  .axis { position: absolute; left: 24px; top: 72px; width: 40px; height: 272px; }
+  .axis .spine { position: absolute; right: 0; top: 0; bottom: 0; width: 1px; background: var(--nm-ink-3); opacity: .7; }
+  .axis .tooth { position: absolute; right: 0; height: 1px; background: var(--nm-ink-3); }
+  .axis .num { position: absolute; right: 14px; transform: translateY(-50%); color: var(--nm-ink-2); }
+  .chans { position: absolute; left: 80px; top: 72px; height: 272px; }
+  .nm-channel { position: absolute; top: 0; height: 272px; cursor: pointer; }
+  .now { position: absolute; height: 1.5px; background: var(--nm-signal); }
+  .knobcol { position: absolute; }
+  .ring { position: absolute; width: 16px; height: 16px; box-sizing: border-box; border: 1.5px solid var(--nm-ghost); border-radius: 50%; }
+  .props { position: absolute; left: 798px; top: 24px; width: 264px; }
+  .row { height: 40px; display: flex; align-items: center; justify-content: space-between; }
+  .hint { position: absolute; left: 24px; bottom: 22px; }
+  .bottom { top: 884px; }
+  .ctx { left: 257px; }
+  .status { right: 257px; }
+  .veil { display: none; }
+  body.rest .edit-only { display: none !important; }
+  body.edit .rest-only { display: none !important; }
+</style>
+</head>
+<body class="nm-canvas rest">
+
+<div class="abs title">
+  <span class="nm-label">NEOMORPHIA</span>
+  <div class="winbtns">
+    <span><svg viewBox="0 0 24 24"><path d="M7 12H17"/></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="M7 7H17V17H7Z"/></svg></span>
+    <span><svg viewBox="0 0 24 24"><path d="M7 7L17 17M17 7L7 17"/></svg></span>
+  </div>
+</div>
+
+<div class="abs views nm-island is-bar">
+  <div class="nm-seg" id="views">
+    <button aria-pressed="true">THRESHOLD</button><button>RESPONSE</button><button>HISTORY</button>
+  </div>
+  <button class="nm-icon-btn" title="Settings  Ctrl+,"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></button>
+</div>
+
+<div class="abs hero nm-island" id="hero"><div class="grid" id="grid"></div></div>
+
+<div class="abs content nm-island" id="content">
+  <h2 class="nm-label rest-only">ALL CELLS · BY THRESHOLD</h2>
+  <h2 class="nm-label edit-only" style="color:var(--nm-ink)" id="seltitle"></h2>
+  <div class="axis" id="axis"></div>
+  <div class="chans" id="chans"></div>
+
+  <div class="props edit-only">
+    <div class="nm-label" style="margin-bottom:12px">THRESHOLD</div>
+    <div class="nm-well nm-hero-well"><span class="nm-hero" id="hero-num">0.6</span><span class="nm-caret"></span><span class="nm-label">MM</span></div>
+    <div style="height:16px"></div>
+    <div class="row"><span class="nm-label">RELEASE</span><span class="nm-value">0.4</span></div>
+    <div class="row"><span class="nm-label">RAPID</span><button class="nm-toggle" role="switch" aria-checked="true" onclick="this.ariaChecked = this.ariaChecked === 'true' ? 'false' : 'true'"></button></div>
+    <div class="row"><span class="nm-label">SENSITIVITY</span><span class="nm-value">12</span></div>
+    <input type="range" class="nm-slider" min="1" max="40" value="12" style="--nm-pos: 28%" oninput="this.style.setProperty('--nm-pos', ((this.value-1)/39*100)+'%')">
+  </div>
+
+  <div class="props rest-only" style="top:24px">
+    <div class="nm-label" style="margin-bottom:16px">PRESETS</div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="nm-chip" aria-pressed="true">DEFAULT</button><button class="nm-chip">SOFT</button><button class="nm-chip">FIRM</button>
+    </div>
+  </div>
+
+  <div class="hint nm-label rest-only">CLICK CELLS TO SELECT · CTRL+A ALL</div>
+  <div class="hint nm-label edit-only">ENTER KEEP · ESC DROP · HOLD ALT TO PEEK</div>
+</div>
+
+<div class="abs bottom ctx nm-island is-bar" id="ctx">
+  <div class="nm-seg"><button aria-pressed="true">1 DEFAULT</button><button>2 STUDIO</button><button>3 FIELD</button></div>
+</div>
+
+<div class="abs bottom status nm-island is-bar">
+  <span class="nm-dot" title="Connected"></span>
+  <span class="nm-value edit-only" id="change"></span>
+  <button class="nm-icon-btn edit-only" title="Undo  Ctrl+Z"><svg class="icon" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+  <button class="nm-btn nm-needs edit-only" title="Save  Ctrl+S">SAVE</button>
+</div>
+
+<script>
+const COLS = 12, ROWS = 4, COMMON = 2.0, MAX = 4.0;
+const names = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) names.push(String.fromCharCode(65 + c) + (r + 1));
+const val = Object.fromEntries(names.map(n => [n, COMMON]));
+Object.assign(val, { A1: 1.2, L1: 3.0, F4: 1.0, G4: 1.0, K3: 3.4 });
+const fixed = new Set(['A4', 'L4']);
+let sel = new Set(), edit = 0.6;
+
+const grid = document.getElementById('grid');
+const cells = {};
+names.forEach(n => {
+  const el = document.createElement('div');
+  el.className = 'nm-cell' + (fixed.has(n) ? ' is-flat' : '');
+  el.innerHTML = `<span class="nm-mark"></span><span class="nm-glyph">${n}</span>`;
+  el.onclick = e => { if (fixed.has(n)) return; if (!e.ctrlKey && !e.shiftKey && !sel.has(n) && sel.size && document.body.classList.contains('edit') && false) sel.clear(); sel.has(n) ? sel.delete(n) : sel.add(n); render(); };
+  el.onmousedown = () => { if (!fixed.has(n)) el.classList.add('is-pressed'); };
+  el.onmouseup = el.onmouseleave = () => el.classList.remove('is-pressed');
+  grid.appendChild(el); cells[n] = el;
+});
+
+const axis = document.getElementById('axis'), H = 272;
+for (let u = 0; u <= 4; u++) {
+  const y = 8 + (H - 16) * u / 4;
+  axis.insertAdjacentHTML('beforeend', `<div class="tooth" style="top:${y}px;width:8px"></div><div class="num nm-value" style="top:${y}px">${u}</div>`);
+}
+axis.insertAdjacentHTML('beforeend', '<div class="spine"></div>');
+const yOf = v => 8 + (H - 16) * v / MAX;
+
+function render() {
+  const editing = sel.size > 0;
+  document.body.className = 'nm-canvas ' + (editing ? 'edit' : 'rest');
+  document.getElementById('content').classList.toggle('is-receded', !editing);
+  document.getElementById('ctx').classList.toggle('is-receded', true);
+  for (const n of names) {
+    const el = cells[n], v = sel.has(n) ? edit : val[n];
+    el.classList.toggle('is-selected', sel.has(n));
+    const m = el.querySelector('.nm-mark');
+    const show = !fixed.has(n) && (sel.has(n) || val[n] !== COMMON);
+    m.style.display = show ? '' : 'none';
+    m.style.top = (6 + (60 - 22) * v / MAX) + 'px';
+  }
+  const chans = document.getElementById('chans'); chans.innerHTML = '';
+  if (!editing) {
+    // one channel per column: the column's most common value
+    for (let c = 0; c < COLS; c++) {
+      const col = names.filter((n, i) => i % COLS === c && !fixed.has(n)).map(n => val[n]);
+      const v = col.sort((a, b) => col.filter(x => x === a).length - col.filter(x => x === b).length).pop();
+      chans.insertAdjacentHTML('beforeend', `<div class="nm-channel" style="left:${c * 56}px;width:32px"><div class="nm-fill" style="height:${yOf(v) - 4}px"></div></div>`);
+    }
+  } else {
+    const list = [...sel].sort();
+    const pitch = 120, w = 40;
+    list.slice(0, 5).forEach((n, i) => chans.insertAdjacentHTML('beforeend', `<div class="nm-channel is-selected" style="left:${i * pitch}px;width:${w}px"><div class="nm-fill" style="height:${yOf(edit) - 4}px"></div></div>`));
+    const span = (Math.min(list.length, 5) - 1) * pitch + w;
+    const kx = span + 48;
+    chans.insertAdjacentHTML('beforeend', `<div class="now" style="left:-16px;top:${yOf(edit)}px;width:${kx + 16}px"></div>`);
+    chans.insertAdjacentHTML('beforeend', `<div class="nm-knob" style="position:absolute;left:${kx}px;top:${yOf(edit) - 12}px"></div>`);
+    chans.insertAdjacentHTML('beforeend', `<div class="ring" style="left:${kx + 4}px;top:${yOf(COMMON) - 8}px"></div><span class="nm-label" style="position:absolute;left:${kx + 32}px;top:${yOf(COMMON) - 5}px;white-space:nowrap">WAS 2.0</span>`);
+    document.getElementById('seltitle').textContent = list.join(' ') + ' · THRESHOLD';
+    document.getElementById('change').textContent = list.join(' ') + '  2.0 → ' + edit.toFixed(1);
+  }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { sel.clear(); render(); } });
+if (location.hash === '#edit') ['B2', 'C2', 'D2'].forEach(n => sel.add(n));
+render();
+</script>
+</body>
+</html>
