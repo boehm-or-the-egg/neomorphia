@@ -11,8 +11,7 @@ readable and fast. The rules come from real work: a desktop app's interface that
 and rejecting designs until it felt right.
 
 This repository is a **harness for AI models** (like Claude or GPT). An AI reads the rules here and builds interfaces in
-this style, checks its own work, and stays inside the lines. This page, the **Translation Layer**, explains in plain
-English what everything does, so that a person can understand the project and direct the AI.
+this style, checks its own work, and stays inside the lines.
 
 ---
 
